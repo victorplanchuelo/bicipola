@@ -7,10 +7,12 @@ RUN apt-get update \
         git \
         unzip \
         libicu-dev \
+        libonig-dev \
         libpq-dev \
         libzip-dev \
     && docker-php-ext-install \
         intl \
+        mbstring \
         pdo_pgsql \
         zip \
     && rm -rf /var/lib/apt/lists/*
