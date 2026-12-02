@@ -1,0 +1,43 @@
+name: BiciPola CI
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Tests, PHPStan y estilo
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v7
+
+      - name: Crear configuración Docker para CI
+        run: |
+          cp .env.docker.example .env.docker
+          # Match the container user with the runner user so the bind mount is writable.
+          sed -i "s/^LOCAL_UID=.*/LOCAL_UID=$(id -u)/" .env.docker
+          sed -i "s/^LOCAL_GID=.*/LOCAL_GID=$(id -g)/" .env.docker
+
+      - name: Preparar Docker Compose
+        run: docker compose --env-file .env.docker build php
+
+      - name: Instalar dependencias
+        run: docker compose --env-file .env.docker run --rm --no-deps php composer install --no-interaction --prefer-dist
+
+      - name: Ejecutar tests
+        run: docker compose --env-file .env.docker run --rm --no-deps php php bin/phpunit
+
+      - name: Ejecutar PHPStan
+        run: docker compose --env-file .env.docker run --rm --no-deps php vendor/bin/phpstan analyse --no-progress
+
+      - name: Revisar estilo con ECS
+        run: docker compose --env-file .env.docker run --rm --no-deps php vendor/bin/ecs check

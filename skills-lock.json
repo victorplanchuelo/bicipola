@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "create-doc": {
+      "commit": "4ed0d10b27cbb89bb2d39188f3d7f6771ced653c",
+      "computedHash": "3fae66a9dc208b246a7d5d50a7240c1b633a21f23cc1384452955bfcb3ce6afc",
+      "skillPath": ".agents/skills/create-doc/SKILL.md",
+      "source": "CodelyTV/agent-harness",
+      "sourceType": "github"
+    },
+    "create-plan": {
+      "commit": "4ed0d10b27cbb89bb2d39188f3d7f6771ced653c",
+      "computedHash": "1408fd34728fed4d9b3a041f67309e681be24c29f12fd15e8805a09d63e4753d",
+      "skillPath": ".agents/skills/create-plan/SKILL.md",
+      "source": "CodelyTV/agent-harness",
+      "sourceType": "github"
+    },
+    "create-pull-request": {
+      "commit": "4ed0d10b27cbb89bb2d39188f3d7f6771ced653c",
+      "computedHash": "f193844009ef004b3d39c7727c9ea52209a2988f9c317bd1bd0feb7739f2e07e",
+      "skillPath": ".agents/skills/create-pull-request/SKILL.md",
+      "source": "CodelyTV/agent-harness",
+      "sourceType": "github"
+    },
+    "deterministify": {
+      "commit": "4ed0d10b27cbb89bb2d39188f3d7f6771ced653c",
+      "computedHash": "b961e79b5dfb4e855ec1a2ae43f18c9029acf33213f83fc99dc683dc19c7aa79",
+      "skillPath": ".agents/skills/deterministify/SKILL.md",
+      "source": "CodelyTV/agent-harness",
+      "sourceType": "github"
+    },
+    "git-commit": {
+      "commit": "4ed0d10b27cbb89bb2d39188f3d7f6771ced653c",
+      "computedHash": "f84f80dfaf1ce5723d0d929264332eabe3ac54d2c614424b2762586e0f2270c5",
+      "skillPath": ".agents/skills/git-commit/SKILL.md",
+      "source": "CodelyTV/agent-harness",
+      "sourceType": "github"
+    },
+    "implement-plan-phase": {
+      "commit": "4ed0d10b27cbb89bb2d39188f3d7f6771ced653c",
+      "computedHash": "3c2930374078ce7b90a6a09b63d5c0a01c3568e47e26adcf578c7fff0e376edd",
+      "skillPath": ".agents/skills/implement-plan-phase/SKILL.md",
+      "source": "CodelyTV/agent-harness",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
