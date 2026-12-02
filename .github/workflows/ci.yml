@@ -1,0 +1,22 @@
+  quality:
+    name: Tests, PHPStan y estilo
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Docker Compose
+        run: docker compose --env-file .env.docker build php
+
+      - name: Instalar dependencias
+        run: docker compose --env-file .env.docker run --rm --no-deps php composer install --no-interaction --prefer-dist
+
+      - name: Ejecutar tests
+        run: docker compose --env-file .env.docker run --rm --no-deps php php bin/phpunit
+
+      - name: Ejecutar PHPStan
+        run: docker compose --env-file .env.docker run --rm --no-deps php vendor/bin/phpstan analyse --no-progress
+
+      - name: Revisar estilo con ECS
+        run: docker compose --env-file .env.docker run --rm --no-deps php vendor/bin/ecs check
