@@ -1,12 +1,5 @@
 {
   "skills": {
-    "create-doc": {
-      "commit": "4ed0d10b27cbb89bb2d39188f3d7f6771ced653c",
-      "computedHash": "3fae66a9dc208b246a7d5d50a7240c1b633a21f23cc1384452955bfcb3ce6afc",
-      "skillPath": ".agents/skills/create-doc/SKILL.md",
-      "source": "CodelyTV/agent-harness",
-      "sourceType": "github"
-    },
     "create-plan": {
       "commit": "4ed0d10b27cbb89bb2d39188f3d7f6771ced653c",
       "computedHash": "1408fd34728fed4d9b3a041f67309e681be24c29f12fd15e8805a09d63e4753d",
@@ -18,6 +11,13 @@
       "commit": "4ed0d10b27cbb89bb2d39188f3d7f6771ced653c",
       "computedHash": "f193844009ef004b3d39c7727c9ea52209a2988f9c317bd1bd0feb7739f2e07e",
       "skillPath": ".agents/skills/create-pull-request/SKILL.md",
+      "source": "CodelyTV/agent-harness",
+      "sourceType": "github"
+    },
+    "create-rule": {
+      "commit": "4ed0d10b27cbb89bb2d39188f3d7f6771ced653c",
+      "computedHash": "e1e3702c6c40533401879f0224e393661fb5d44fdd57b411634c5716ea3b3b4b",
+      "skillPath": ".agents/skills/create-rule/SKILL.md",
       "source": "CodelyTV/agent-harness",
       "sourceType": "github"
     },

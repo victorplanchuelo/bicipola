@@ -1,5 +1,47 @@
 # AGENTS.md
 
+## Project documentation
+
+Start with `docs/README.md`. It maps project documents and tells you which guidance applies to a task. Read only the relevant documents.
+
+```text
+docs/
+├── README.md
+├── CONTEXTO_PROYECTOS.md
+├── PLAN_BICIPOLA.md
+├── working-with-agents.md
+├── architecture/
+│   ├── cqrs.md
+│   ├── ddd-modular-monolith.md
+│   ├── events.md
+│   ├── hexagonal-architecture.md
+│   └── testing.md
+├── domain/
+│   └── domain-model-day-1.md
+└── sessions/
+    ├── 2026-12-02.md
+    └── 2026-12-16.md
+```
+
+- Domain behavior: `docs/domain/domain-model-day-1.md`.
+- Architecture conventions: consult the relevant file in `docs/architecture/`.
+- Agent workflow: `docs/working-with-agents.md`.
+- Scope and sequence: `docs/PLAN_BICIPOLA.md`.
+- Cross-project context: `docs/CONTEXTO_PROYECTOS.md`.
+- Session notes: use the latest relevant note for continuity. Session notes do not override accepted domain or architecture decisions.
+- Update this map and `docs/README.md` when documents are added, moved, or removed.
+
+
+## Agent workflow
+
+- For a feature or architecture change, use the Codely `create-plan` skill. Explain the goal, why it fits the domain, relevant decisions, alternatives and trade-offs, affected modules, acceptance criteria, checks, and key concepts in plain language.
+- Wait for the project owner's go-ahead before changing domain behavior, architecture, infrastructure, dependencies, or public contracts. Resolve domain ambiguities before dependent implementation. For a small, localized fix, give a brief rationale and proceed.
+- Implement approved plans in small phases. After each phase, report what changed, why, the main concept, actual validation results, and remaining work.
+- Before adding a dependency, pattern, or broad refactor, explain the problem it solves and the simpler option considered. Record lasting decisions in the relevant architecture document or an ADR.
+- Keep work on a feature branch. PRs must explain why the change is needed, what it changes, and how it was checked. Do not merge before the project owner approves.
+- At the end of a work session, update `docs/sessions/` with completed work, decisions, open items, branch/PR, and the next step.
+
+
 This is a Symfony application. `composer.json` gives the versions of Symfony and
 PHP. `symfony.lock` lists the recipes that ran. Check both before you assume
 that a package is installed.
