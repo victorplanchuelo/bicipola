@@ -15,6 +15,9 @@ jobs:
   quality:
     name: Tests, PHPStan y estilo
     runs-on: ubuntu-latest
+    env:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
 
     steps:
       - name: Descargar el repositorio
@@ -26,6 +29,14 @@ jobs:
           # Match the container user with the runner user so the bind mount is writable.
           sed -i "s/^LOCAL_UID=.*/LOCAL_UID=$(id -u)/" .env.docker
           sed -i "s/^LOCAL_GID=.*/LOCAL_GID=$(id -g)/" .env.docker
+
+      # Skip the login when the secrets are not available, such as pull requests from forks.
+      - name: Iniciar sesión en Docker Hub
+        if: ${{ env.DOCKERHUB_USERNAME != '' && env.DOCKERHUB_TOKEN != '' }}
+        uses: docker/login-action@v4
+        with:
+          username: ${{ env.DOCKERHUB_USERNAME }}
+          password: ${{ env.DOCKERHUB_TOKEN }}
 
       - name: Preparar Docker Compose
         run: docker compose --env-file .env.docker build php
