@@ -14,6 +14,8 @@ Separate requests that change business state from requests that return informati
 
 Command names end in `Command` and their handlers end in `CommandHandler`. Query names end in `Query` and their handlers end in `QueryHandler`. Example names are `StartTripCommand` with `StartTripCommandHandler`, and `GetTripQuery` with `GetTripQueryHandler`.
 
+Enforced by: ECS · CqrsHandlerNamingSniff
+
 ## 🏆 Benefits
 
 - Write operations have explicit entry points for enforcing business rules.
