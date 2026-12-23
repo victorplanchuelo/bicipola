@@ -1,5 +1,7 @@
 parameters:
     level: 6
+    bootstrapFiles:
+        - tests/bootstrap-phpcs.php
     paths:
         - bin/
         - config/
